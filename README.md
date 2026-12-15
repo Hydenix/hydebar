@@ -1,6 +1,6 @@
 # hydenix-hydebar
 
-An optional [hydenix](https://github.com/ClementBobin/hydenix) extension for
+An optional [hydenix](https://github.com/Hydenix/shell) extension for
 [HyDE-Project/hydebar](https://github.com/HyDE-Project/hydebar): hydebar status bar.
 
 The upstream source is not copied here. It is downloaded at the revision pinned in
@@ -14,7 +14,7 @@ Nothing is enabled by default. Add the module to your Home Manager config and sw
 
 ```nix
 # flake.nix (tack: add `hydenix-hydebar` to your .tack/pins.toml)
-inputs.hydenix-hydebar.url = "github:ClementBobin/hydenix-hydebar";
+inputs.hydenix-hydebar.url = "github:Hydenix/hydebar";
 
 # home-manager
 imports = [ inputs.hydenix-hydebar.homeModules.default ];
