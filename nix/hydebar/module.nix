@@ -39,6 +39,5 @@ in
 {
   flake = {
     modules.homeManager.hydebar = module;
-    homeModules.default = module;
   };
 }
