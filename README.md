@@ -27,24 +27,24 @@ No tack needed. Add the input to your `flake.nix`:
 ```nix
 inputs = {
   hydenix.url = "github:Hydenix/shell";
-  hydenix-hydebar.url = "github:Hydenix/hydebar";
+  hydebar.url = "github:Hydenix/hydebar";
 };
 ```
 
 ```sh
 nix flake lock            # records the version in flake.lock
-nix flake update hydenix-hydebar   # later: move to the newest commit
+nix flake update hydebar   # later: move to the newest commit
 ```
 
 ### With tack (`.tack/pins.toml`)
 
 ```toml
-[inputs.hydenix-hydebar]
+[inputs.hydebar]
 url = "github:Hydenix/hydebar"
 ```
 
 ```sh
-tack update hydenix-hydebar
+tack update hydebar
 ```
 
 ### Enable it
@@ -54,7 +54,7 @@ In your Home Manager config:
 ```nix
 { inputs, ... }:
 {
-  imports = [ inputs.hydenix-hydebar.homeModules.default ];
+  imports = [ inputs.hydebar.homeModules.default ];
   hydenix.extensions.hydebar.enable = true;
 }
 ```
