@@ -10,6 +10,7 @@
   libpulseaudio,
   pipewire,
   systemd,
+  aws-lc,
   src,
 }:
 let
@@ -34,7 +35,8 @@ rustPlatform.buildRustPackage {
     makeWrapper
     rustPlatform.bindgenHook
   ];
-  buildInputs = [ libxkbcommon wayland libpulseaudio pipewire systemd ];
+  # nixpkgs makes aws-lc-sys link the system AWS-LC
+  buildInputs = [ libxkbcommon wayland libpulseaudio pipewire systemd aws-lc ];
 
   doCheck = false;
 
