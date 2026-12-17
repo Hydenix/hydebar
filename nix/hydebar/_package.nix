@@ -1,7 +1,6 @@
 {
   lib,
-  makeRustPlatform,
-  rust-bin,
+  rustPlatform,
   makeWrapper,
   pkg-config,
   libxkbcommon,
@@ -14,14 +13,9 @@
   src,
 }:
 let
-  rust = rust-bin.stable.latest.default;
-  rp = makeRustPlatform {
-    cargo = rust;
-    rustc = rust;
-  };
   runtimeLibs = [ libxkbcommon vulkan-loader libGL wayland libpulseaudio pipewire ];
 in
-rp.buildRustPackage {
+rustPlatform.buildRustPackage {
   pname = "hydebar";
   version = (lib.importTOML "${src}/Cargo.toml").workspace.package.version;
 
@@ -38,7 +32,7 @@ rp.buildRustPackage {
   nativeBuildInputs = [
     pkg-config
     makeWrapper
-    rp.bindgenHook
+    rustPlatform.bindgenHook
   ];
   buildInputs = [ libxkbcommon wayland libpulseaudio pipewire systemd ];
 
