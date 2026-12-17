@@ -14,5 +14,5 @@ in
     };
 
   # For consumers that want it built with their own nixpkgs.
-  flake.overlays.default = final: _prev: { hydebar = build (final.extend (import inputs.rust-overlay)); };
+  flake.overlays.default = final: _prev: { hydebar = build final; };
 }
